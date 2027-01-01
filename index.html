@@ -484,9 +484,9 @@ Q(c0,440,398,520,400.5,GES-.03,GES,M.black);for(const x of[446,470,488,512]){con
  cyl(g0,X(x),.8,Z(z-8),.09,.08,M.bulbo,.14);for(let i=0;i<14;i++)sph(g0,X(x)+rr(-.07,.07),.79+rr(0,.03),Z(z-8)+rr(-.07,.07),.02,i%2?M.rack:M.linho,1,.8,1.2,6);
  [[-9,-16,1.62,.12],[3,-4,1.68,.13],[10,10,1.74,.15]].forEach(([a,b,y,r])=>{const px=X(x+a),pz=Z(z+b);bar(c0,[px,y+r,pz],[px,GES,pz],.012,M.steel);cyl(c0,px,y+r+.02,pz,.03,.08,M.steel);sph(c0,px,y,pz,r,M.bulbo,1,1,1,26);sph(c0,px,y+.01,pz,.03,M.filam);});}
 curtain(g0,724,800,724,843,.03,GES);curtain(g0,724,962,724,972,.03,GES);curtain(g0,721,935,721,972,.03,GES);
-/* quadro em mosaico azul */
+/* quadro em mosaico azul: parede atrás do aparador, voltado para o jantar */
 {const t=cv(384,512,(g,w,h)=>{g.fillStyle='#e9e4d8';g.fillRect(0,0,w,h);const B=['#1f3f95','#2f62c4','#6ea0dd','#16296b','#4a7fd0'],E=['#b06a3c','#d9b58a','#efe7d6','#7a3f22','#c8503a'];for(let j=0;j<15;j++)for(let i=0;i<11;i++){const x=i*36+rr(-7,7),y=j*36+rr(-7,7),k=Math.hypot((i-3.4)/1.5,(j-8)/5.2)<1||Math.hypot((i-7.3)/1.4,(j-8.6)/4.6)<1;g.fillStyle=(k?E:B)[Math.floor(rnd()*5)];g.beginPath();g.moveTo(x+2,y+2);g.lineTo(x+33,y+rr(0,7));g.lineTo(x+rr(25,33),y+33);g.lineTo(x+rr(0,9),y+31);g.fill()}}),q=new THREE.CanvasTexture(t);q.colorSpace=THREE.SRGBColorSpace;
- box(g0,X(559.3),1.62,Z(820),.03,.8,.6,M.azulE);const me=new THREE.Mesh(new THREE.PlaneGeometry(.6,.8),mat('#fff',{map:q,roughness:.25}));me.position.set(X(560.6),1.62,Z(820));me.rotation.y=R9;g0.add(me);
+ box(g0,X(529),1.62,Z(854.1),.6,.8,.03,M.azulE);const me=new THREE.Mesh(new THREE.PlaneGeometry(.6,.8),mat('#fff',{map:q,roughness:.25}));me.position.set(X(529),1.62,Z(855.4));g0.add(me);
 }
 /* ---- escada: aparador suspenso e objetos (foto 675) ---- */
 {P(g0,473.5,856,499,921,.42,.76,M.mdfw,false);front(g0,'x+',499,856,921,.43,.75,4,1,M.gloss);Q(g0,473,855,502,922,.76,.785,M.stone);SOL(473,855,502,922,0,.78);
@@ -835,7 +835,7 @@ function marca(p){if(med.g.children.length>=3)limpa();const s=new THREE.Mesh(new
 const keys={};addEventListener('keydown',e=>{keys[e.code]=true;acorda()});addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>{for(const c in keys)keys[c]=false});
 let drag=null;const el=renderer.domElement;
 el.addEventListener('pointerdown',e=>{acorda();if(walk){drag={id:e.pointerId,x:e.clientX,y:e.clientY};el.setPointerCapture(e.pointerId)}});
-el.addEventListener('pointermove',e=>{acorda();if(!drag||e.pointerId!==drag.id)return;yaw-=(e.clientX-drag.x)*.0055;pitch=Math.max(-1.25,Math.min(1.25,pitch-(e.clientY-drag.y)*.0045));drag.x=e.clientX;drag.y=e.clientY});
+el.addEventListener('pointermove',e=>{acorda();if(!drag||e.pointerId!==drag.id)return;yaw+=(e.clientX-drag.x)*.0055;pitch=Math.max(-1.25,Math.min(1.25,pitch+(e.clientY-drag.y)*.0045));drag.x=e.clientX;drag.y=e.clientY});
 el.addEventListener('pointerup',()=>drag=null);el.addEventListener('pointercancel',()=>drag=null);el.addEventListener('wheel',acorda,{passive:true});
 let jx=0,jy=0;const joy=$('joy'),knob=$('knob');
 function jmove(e){const r=joy.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/45,y=(e.clientY-r.top-r.height/2)/45;const l=Math.max(1,Math.hypot(x,y));jx=x/l;jy=y/l;knob.style.transform=`translate(${jx*35}px,${jy*35}px)`}
